@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZeroBlind™ | Uzbekistan's Sovereign Cybersecurity Shield</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <!-- EmailJS SDK -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root {
+            --primary-dark: #0A0A14;
+            --primary-turquoise: #00E6D6;
+            --secondary-turquoise: #00B3A6;
+            --accent-gold: #FFC857;
+            --uzbek-blue: #0099B5;
+            --uzbek-green: #43B02A;
+            --uzbek-red: #CE1126;
+            --text-light: #F5F5F7;
+            --text-gray: #8E8E93;
+            --card-bg: #161622;
+            --section-bg: #10101A;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--primary-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(10, 10, 20, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(0, 230, 214, 0.2);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            color: var(--primary-turquoise);
+            font-size: 28px;
+        }
+        
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 24px;
+            background: linear-gradient(90deg, var(--primary-turquoise), var(--uzbek-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .logo-sub {
+            font-size: 12px;
+            color: var(--text-gray);
+            margin-top: -5px;
+        }
+        
+        .desktop-nav {
+            display: flex;
+            align-items: center;
+        }
+        
+        .desktop-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .desktop-nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        /* Hover Effect - Underline */
+        .desktop-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-turquoise);
+            transition: width 0.3s ease;
+        }
+        
+        .desktop-nav a:hover {
+            color: var(--primary-turquoise);
+        }
+        
+        .desktop-nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Active State - Always Underlined and Colored */
+        .desktop-nav a.active {
+            color: var(--primary-turquoise);
+            font-weight: 600;
+        }
+        
+        .desktop-nav a.active::after {
+            width: 100%;
+            background-color: var(--primary-turquoise);
+        }
+        
+        /* Mobile Menu Styles */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 28px;
+            cursor: pointer;
+            padding: 5px;
+            z-index: 1001;
+        }
+        
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background-color: var(--primary-dark);
+            padding: 100px 30px 30px;
+            transition: right 0.4s ease-in-out;
+            z-index: 999;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.5);
+            border-left: 1px solid rgba(0, 230, 214, 0.2);
+            overflow-y: auto;
+        }
+        
+        .mobile-nav.active {
+            right: 0;
+        }
+        
+        .mobile-nav ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .mobile-nav a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 500;
+            display: block;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        /* Mobile Hover Effect */
+        .mobile-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-turquoise);
+            transition: width 0.3s ease;
+        }
+        
+        .mobile-nav a:hover,
+        .mobile-nav a.active {
+            color: var(--primary-turquoise);
+        }
+        
+        .mobile-nav a:hover::after {
+            width: 100%;
+        }
+        
+        /* Mobile Active State */
+        .mobile-nav a.active::after {
+            width: 100%;
+            background-color: var(--primary-turquoise);
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 998;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 180px 0 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 153, 181, 0.1) 0%, rgba(0, 230, 214, 0.05) 100%);
+            z-index: -1;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.2rem;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, var(--primary-turquoise), var(--uzbek-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-gray);
+            margin-bottom: 30px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-turquoise);
+            color: var(--primary-dark);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-turquoise);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 230, 214, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--primary-turquoise);
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(0, 230, 214, 0.1);
+            transform: translateY(-3px);
+        }
+        
+        .hero-visual {
+            position: relative;
+            height: 400px;
+            background: linear-gradient(135deg, rgba(0, 153, 181, 0.2), rgba(0, 230, 214, 0.1));
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .network-visual {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+        
+        .node {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--primary-turquoise);
+            box-shadow: 0 0 15px var(--primary-turquoise);
+        }
+        
+        .connection {
+            position: absolute;
+            height: 2px;
+            background-color: rgba(0, 230, 214, 0.3);
+            transform-origin: 0 0;
+        }
+        
+        /* Sections */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .section-title p {
+            color: var(--text-gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-turquoise);
+        }
+        
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .mission, .vision {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-turquoise);
+        }
+        
+        /* Features Section */
+        .features {
+            background-color: var(--section-bg);
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            transition: transform 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(0, 230, 214, 0.3);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: var(--primary-turquoise);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+        
+        .feature-card p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+        
+        .feature-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-turquoise);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+        }
+        
+        /* Sustainability Section */
+        .sustainability-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .sustainability-visual {
+            position: relative;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(67, 176, 42, 0.1), rgba(0, 153, 181, 0.1));
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .circular-economy {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 2px dashed var(--uzbek-green);
+            position: relative;
+            animation: rotate 20s linear infinite;
+        }
+        
+        .circular-point {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-dark);
+            font-size: 18px;
+        }
+        
+        .circular-point:nth-child(1) {
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--uzbek-green);
+        }
+        
+        .circular-point:nth-child(2) {
+            top: 50%;
+            right: -20px;
+            transform: translateY(-50%);
+            background-color: var(--primary-turquoise);
+        }
+        
+        .circular-point:nth-child(3) {
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--uzbek-blue);
+        }
+        
+        .circular-point:nth-child(4) {
+            top: 50%;
+            left: -20px;
+            transform: translateY(-50%);
+            background-color: var(--accent-gold);
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Contact Section */
+        .contact {
+            background-color: var(--section-bg);
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(0, 230, 214, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--primary-turquoise);
+            font-size: 20px;
+        }
+        
+        .contact-form {
+            background-color: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-turquoise);
+        }
+        
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #0A0A0E;
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(0, 230, 214, 0.2);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+        
+        .footer-about p {
+            color: var(--text-gray);
+            margin-bottom: 20px;
+        }
+        
+        .footer-links h4, .footer-contact h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            transition: color 0.3s;
+            position: relative;
+            display: inline-block;
+            padding: 2px 0;
+        }
+        
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background-color: var(--primary-turquoise);
+            transition: width 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-turquoise);
+        }
+        
+        .footer-links a:hover::after {
+            width: 100%;
+        }
+        
+        .footer-contact p {
+            color: var(--text-gray);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-light);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-link:hover {
+            background-color: var(--primary-turquoise);
+            color: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+        
+        .certification-badges {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .badge {
+            padding: 8px 15px;
+            background-color: rgba(0, 230, 214, 0.1);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--primary-turquoise);
+        }
+        
+        /* Form Success/Error Messages */
+        .success-message, .error-message {
+            display: none;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+        }
+        
+        .success-message {
+            background-color: rgba(67, 176, 42, 0.1);
+            border: 1px solid var(--uzbek-green);
+            color: var(--uzbek-green);
+        }
+        
+        .error-message {
+            background-color: rgba(206, 17, 38, 0.1);
+            border: 1px solid var(--uzbek-red);
+            color: var(--uzbek-red);
+        }
+        
+        .success-message.active, .error-message.active {
+            display: block;
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+            padding: 20px;
+        }
+        
+        .spinner.active {
+            display: block;
+        }
+        
+        .spinner i {
+            font-size: 24px;
+            color: var(--primary-turquoise);
+            animation: spin 1s linear infinite;
+            margin-bottom: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content, .about-content, .sustainability-content, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .mission-vision {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .section {
+                padding: 80px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .feature-card, .mission, .vision, .contact-form {
+                padding: 20px;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .mobile-nav {
+                width: 280px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-eye-slash"></i></div>
+                <div>
+                    <div class="logo-text">ZeroBlind™</div>
+                    <div class="logo-sub">Uzbekistan's Sovereign Cybersecurity Shield</div>
+                </div>
+            </div>
+            
+            <!-- Desktop Navigation -->
+            <div class="desktop-nav">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#features">Solutions</a></li>
+                    <li><a href="#sustainability">Sustainability</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- Mobile Navigation -->
+            <div class="mobile-nav" id="mobileNav">
+                <ul>
+                    <li><a href="#home" class="active">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#features">Solutions</a></li>
+                    <li><a href="#sustainability">Sustainability</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <!-- Overlay for mobile menu -->
+            <div class="overlay" id="overlay"></div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Eliminate Blind Spots – For Uzbekistan's Sovereign Security</h1>
+                    <p>AI-driven digital twins that illuminate and eliminate hidden threats in your Uzbek ecosystem. ZeroBlind™ exposes undetected digital assets like shadow APIs, dormant legacy systems, and lateral attack vectors—securing Uzbekistan's digital future with zero blind spots.</p>
+                    <div class="cta-buttons">
+                        <a href="#contact" class="btn btn-primary">Request Demo</a>
+                        <a href="#contact" class="btn btn-secondary">Join Waitlist</a>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="network-visual" id="networkVisual">
+                        <!-- Network visualization will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About ZeroBlind™</h2>
+                <p>Built in Tashkent for Uzbekistan's Digital Transformation under the "Digital Uzbekistan 2030" strategy</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Mission</h3>
+                    <p>Eliminate cybersecurity blind spots to fortify Uzbekistan's digital sovereignty. We create a sovereign virtual mirror of IT/OT ecosystems, achieving 100% visibility (vs. national average 55%) and slashing mean time to detect (MTTD) from 180+ days to 8 minutes.</p>
+                    
+                    <div class="mission-vision">
+                        <div class="mission">
+                            <h4>Mission</h4>
+                            <p>To achieve zero blind spots in Uzbekistan's critical infrastructure by 2030 through AI-powered digital twin technology.</p>
+                        </div>
+                        <div class="vision">
+                            <h4>Vision</h4>
+                            <p>A fully sovereign digital Uzbekistan where every vulnerability is visible and eliminated before exploitation.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-stats">
+                    <div class="features-grid">
+                        <div class="feature-card">
+                            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                            <h3>Zero Blind Spots</h3>
+                            <p>100% visibility across your digital ecosystem with data localization in Uzbek data centers, compliant with Resolution PQ-153 and Law on Cybersecurity (2022).</p>
+                            <div class="feature-stats">
+                                <div class="stat">
+                                    <div class="stat-value">100%</div>
+                                    <div class="stat-label">Visibility</div>
+                                </div>
+                                <div class="stat">
+                                    <div class="stat-value">0</div>
+                                    <div class="stat-label">Foreign Servers</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features/Solutions Section -->
+    <section class="section features" id="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Sovereign Solutions</h2>
+                <p>Designed specifically for Uzbekistan's banking, energy, and e-gov sectors</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-eye"></i></div>
+                    <h3>ZeroBlind Engine</h3>
+                    <p>Patent-pending AI module for complete visibility and CIS-compliant data localization. Ensures 100% data residency in Uzbek data centers with real-time threat mapping and zero blind spots.</p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <div class="stat-value">99.99%</div>
+                            <div class="stat-label">Detection Rate</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">8 min</div>
+                            <div class="stat-label">MTTD</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-project-diagram"></i></div>
+                    <h3>Digital Twin Replication</h3>
+                    <p>Creates a sovereign virtual mirror of IT/OT ecosystems to expose blind spots—undetected digital assets and vulnerabilities with complete transparency.</p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <div class="stat-value">100%</div>
+                            <div class="stat-label">Visibility</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">70%</div>
+                            <div class="stat-label">Risk Reduction</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Auto-Remediation</h3>
+                    <p>Zero-trust patching and automated threat response tailored for Uzbek infrastructure. Seamless operations for banks and energy grids with zero manual intervention.</p>
+                    <div class="feature-stats">
+                        <div class="stat">
+                            <div class="stat-value">600%</div>
+                            <div class="stat-label">ROI</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-value">24/7</div>
+                            <div class="stat-label">Protection</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Section -->
+    <section class="section" id="sustainability">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sustainability & Innovation</h2>
+                <p>Green & Innovative: Uzbekistan's Eco-Digital Shield with Zero Waste</p>
+            </div>
+            <div class="sustainability-content">
+                <div class="sustainability-visual">
+                    <div class="circular-economy">
+                        <div class="circular-point"><i class="fas fa-recycle"></i></div>
+                        <div class="circular-point"><i class="fas fa-solar-panel"></i></div>
+                        <div class="circular-point"><i class="fas fa-server"></i></div>
+                        <div class="circular-point"><i class="fas fa-code"></i></div>
+                    </div>
+                </div>
+                <div class="sustainability-text">
+                    <h3>Eco-Digital Innovation</h3>
+                    <p>ZeroBlind™ operates serverless on Uztelecom green data centers with 85% CO₂ reduction compared to imported solutions. Our circular supply chain integrates with Tashkent e-waste recycling partners for zero environmental waste.</p>
+                    
+                    <div class="mission">
+                        <h4>Local Sourcing</h4>
+                        <p>75% domestic content with hardware from IT Park assemblers (EPOS servers) and AI inference on Uztelecom sovereign clouds in Tashkent and Almalyk data centers.</p>
+                    </div>
+                    
+                    <div class="vision">
+                        <h4>Sustainable Impact</h4>
+                        <p>Our ZeroBlind Engine optimizes energy-efficient scans, retrained on local climate data. Supporting Uzbekistan's ESG goals in the National Investment Program 2023–2025 with zero carbon footprint operations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Ready to eliminate your blind spots? Get in touch for a demonstration</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div>
+                            <h4>Headquarters</h4>
+                            <p>IT Park Tashkent, Uzbekistan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <h4>Contact</h4>
+                            <p>+998 71 200 00 00</p>
+                            <p>info@zeroblind.uz</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div>
+                            <h4>Response Time</h4>
+                            <p>Response within 4 hours during business days</p>
+                        </div>
+                    </div>
+                    
+                    <div class="certification-badges">
+                        <div class="badge">UZCERT Certified</div>
+                        <div class="badge">ISO 27001</div>
+                        <div class="badge">PQ-153 Compliant</div>
+                        <div class="badge">Digital Uzbekistan 2030</div>
+                        <div class="badge">Zero Trust Architecture</div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <!-- EmailJS Form -->
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name *</label>
+                            <input type="text" id="name" name="name" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="company">Company *</label>
+                            <input type="text" id="company" name="company" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="sector">Sector *</label>
+                            <select id="sector" name="sector" class="form-control" required>
+                                <option value="" selected disabled>Select your sector</option>
+                                <option value="Banking & Finance">Banking & Finance</option>
+                                <option value="Energy">Energy</option>
+                                <option value="E-Government">E-Government</option>
+                                <option value="Telecommunications">Telecommunications</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="concern">Primary Cybersecurity Concern</label>
+                            <textarea id="concern" name="concern" class="form-control" placeholder="Describe your main cybersecurity concern..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;" id="submitBtn">Request Demo</button>
+                    </form>
+                    
+                    <!-- Loading Spinner -->
+                    <div class="spinner" id="loadingSpinner">
+                        <i class="fas fa-spinner"></i>
+                        <p>Sending your request...</p>
+                    </div>
+                    
+                    <!-- Success Message -->
+                    <div class="success-message" id="successMessage">
+                        <i class="fas fa-check-circle" style="font-size: 24px; margin-bottom: 10px;"></i>
+                        <p>Thank you! Your demo request has been submitted. Our team will contact you within 4 hours.</p>
+                    </div>
+                    
+                    <!-- Error Message -->
+                    <div class="error-message" id="errorMessage">
+                        <i class="fas fa-exclamation-circle" style="font-size: 24px; margin-bottom: 10px;"></i>
+                        <p>There was an error submitting your request. Please try again or email us directly at info@zeroblind.uz</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">
+                        <div class="logo-text">ZeroBlind™</div>
+                        <div class="logo-sub">Uzbekistan's Sovereign Cybersecurity Shield</div>
+                    </div>
+                    <p>AI-Powered Digital Twins for Zero Blind Spots – Built for Uzbekistan's Digital Future.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#features">Solutions</a></li>
+                        <li><a href="#sustainability">Sustainability</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> IT Park Tashkent, Uzbekistan</p>
+                    <p><i class="fas fa-phone"></i> +998 71 200 00 00</p>
+                    <p><i class="fas fa-envelope"></i> info@zeroblind.uz</p>
+                    <p><i class="fas fa-globe"></i> www.zeroblind.uz</p>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 ZeroBlind™. All rights reserved. | Built in Tashkent for Uzbekistan's Digital Sovereignty</p>
+                <p>Compliant with Law on Cybersecurity (2022) and Presidential Resolution No. PQ-153 (2025)</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize EmailJS with your credentials
+        (function() {
+            emailjs.init("inn2sZ64Ikeop99eP"); // Your Public Key
+        })();
+        
+        // Navigation Active State Management
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.desktop-nav a, .mobile-nav a');
+        
+        // Function to update active nav link
+        function updateActiveNavLink() {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        }
+        
+        // Update on scroll
+        window.addEventListener('scroll', updateActiveNavLink);
+        
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const overlay = document.getElementById('overlay');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('active');
+            overlay.classList.toggle('active');
+            
+            // Change icon from bars to X and vice versa
+            if (mobileNav.classList.contains('active')) {
+                mobileMenuBtn.innerHTML = '<i class="fas fa-times"></i>';
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Close mobile menu when clicking on overlay
+        overlay.addEventListener('click', () => {
+            mobileNav.classList.remove('active');
+            overlay.classList.remove('active');
+            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.mobile-nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileNav.classList.remove('active');
+                overlay.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                document.body.style.overflow = 'auto';
+            });
+        });
+        
+        // Network Visualization
+        const networkVisual = document.getElementById('networkVisual');
+        
+        function createNetwork() {
+            // Clear any existing nodes
+            networkVisual.innerHTML = '';
+            
+            // Create nodes
+            const nodeCount = 15;
+            const nodes = [];
+            
+            for(let i = 0; i < nodeCount; i++) {
+                const node = document.createElement('div');
+                node.className = 'node';
+                
+                // Random position within the container
+                const x = Math.random() * 90 + 5;
+                const y = Math.random() * 90 + 5;
+                
+                node.style.left = `${x}%`;
+                node.style.top = `${y}%`;
+                
+                // Vary node sizes slightly
+                const size = 8 + Math.random() * 8;
+                node.style.width = `${size}px`;
+                node.style.height = `${size}px`;
+                
+                // Add pulsing animation
+                node.style.animation = `pulse ${2 + Math.random() * 3}s infinite alternate`;
+                
+                networkVisual.appendChild(node);
+                nodes.push({x, y, element: node});
+            }
+            
+            // Create connections between some nodes
+            const connectionCount = 20;
+            
+            for(let i = 0; i < connectionCount; i++) {
+                const nodeA = nodes[Math.floor(Math.random() * nodes.length)];
+                const nodeB = nodes[Math.floor(Math.random() * nodes.length)];
+                
+                if(nodeA === nodeB) continue;
+                
+                const connection = document.createElement('div');
+                connection.className = 'connection';
+                
+                // Calculate position and rotation
+                const dx = nodeB.x - nodeA.x;
+                const dy = nodeB.y - nodeA.y;
+                const length = Math.sqrt(dx * dx + dy * dy);
+                const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+                
+                connection.style.width = `${length}%`;
+                connection.style.left = `${nodeA.x}%`;
+                connection.style.top = `${nodeA.y}%`;
+                connection.style.transform = `rotate(${angle}deg)`;
+                
+                // Add glow effect for some connections
+                if(Math.random() > 0.7) {
+                    connection.style.backgroundColor = 'rgba(0, 230, 214, 0.6)';
+                    connection.style.boxShadow = '0 0 8px rgba(0, 230, 214, 0.5)';
+                }
+                
+                networkVisual.appendChild(connection);
+            }
+            
+            // Add CSS for pulsing animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes pulse {
+                    0% { opacity: 0.3; transform: scale(0.9); }
+                    100% { opacity: 1; transform: scale(1.1); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Form Submission with EmailJS
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Get form elements
+            const submitBtn = document.getElementById('submitBtn');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            const form = this;
+            
+            // Hide any existing messages
+            successMessage.classList.remove('active');
+            errorMessage.classList.remove('active');
+            
+            // Show loading spinner and disable submit button
+            loadingSpinner.classList.add('active');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending...';
+            
+            // Get user email from form
+            const userEmail = document.getElementById('email').value;
+            const userName = document.getElementById('name').value;
+            const userCompany = document.getElementById('company').value;
+            const userSector = document.getElementById('sector').value;
+            const userConcern = document.getElementById('concern').value;
+            
+            // Create two email templates:
+            // 1. To user (confirmation email)
+            // 2. To admin (notification email)
+            
+            try {
+                // 1. Send confirmation email to the user
+                const userEmailData = {
+                    to_email: userEmail,
+                    from_name: "ZeroBlind Team",
+                    from_email: "itzibragimov.uz@gmail.com", // Sender email
+                    subject: "ZeroBlind Demo Request Confirmation",
+                    name: userName,
+                    company: userCompany,
+                    sector: userSector,
+                    concern: userConcern,
+                    message: `Dear ${userName},\n\nThank you for requesting a demo of ZeroBlind™. We have received your request and our team will contact you within 4 hours.\n\nRequest Details:\n- Company: ${userCompany}\n- Sector: ${userSector}\n- Concern: ${userConcern || 'Not specified'}\n\nBest regards,\nZeroBlind Team`
+                };
+                
+                // 2. Send notification email to admin
+                const adminEmailData = {
+                    to_email: "itzibragimov.uz@gmail.com", // Admin email
+                    from_name: "ZeroBlind Website",
+                    from_email: "itzibragimov.uz@gmail.com", // Sender email
+                    subject: "New ZeroBlind Demo Request",
+                    name: userName,
+                    company: userCompany,
+                    sector: userSector,
+                    concern: userConcern,
+                    user_email: userEmail,
+                    message: `New demo request received:\n\nName: ${userName}\nCompany: ${userCompany}\nSector: ${userSector}\nEmail: ${userEmail}\nConcern: ${userConcern || 'Not specified'}\n\nSubmitted on: ${new Date().toLocaleString()}`
+                };
+                
+                console.log('Sending emails...');
+                
+                // Send confirmation email to user
+                const userEmailResponse = await emailjs.send(
+                    'service_mzfzwwr',     // Your Service ID
+                    'template_mmsql5c',    // Your Template ID
+                    userEmailData
+                );
+                
+                console.log('User email sent:', userEmailResponse);
+                
+                // Send notification email to admin
+                const adminEmailResponse = await emailjs.send(
+                    'service_mzfzwwr',     // Your Service ID
+                    'template_mmsql5c',    // Your Template ID
+                    adminEmailData
+                );
+                
+                console.log('Admin email sent:', adminEmailResponse);
+                
+                if (userEmailResponse.status === 200 && adminEmailResponse.status === 200) {
+                    // Show success message
+                    successMessage.classList.add('active');
+                    loadingSpinner.classList.remove('active');
+                    
+                    // Hide form
+                    form.style.display = 'none';
+                    
+                    // Reset form after 5 seconds
+                    setTimeout(() => {
+                        form.reset();
+                        form.style.display = 'block';
+                        successMessage.classList.remove('active');
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Request Demo';
+                    }, 5000);
+                } else {
+                    throw new Error('Email sending failed');
+                }
+                
+            } catch (error) {
+                console.error('Email sending error:', error);
+                
+                // Show error message
+                errorMessage.classList.add('active');
+                loadingSpinner.classList.remove('active');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Request Demo';
+                
+                // Auto-hide error message after 10 seconds
+                setTimeout(() => {
+                    errorMessage.classList.remove('active');
+                }, 10000);
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+                this.classList.add('active');
+            });
+        });
+        
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.backgroundColor = 'rgba(10, 10, 20, 0.98)';
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.3)';
+            } else {
+                header.style.backgroundColor = 'rgba(10, 10, 20, 0.95)';
+                header.style.boxShadow = 'none';
+            }
+        });
+        
+        // Initialize network on page load
+        window.addEventListener('load', createNetwork);
+        
+        // Update active nav link on page load
+        window.addEventListener('load', updateActiveNavLink);
+        
+        // Test EmailJS initialization
+        window.addEventListener('load', () => {
+            console.log('EmailJS initialized with Public Key:', emailjs._publicKey);
+        });
+    </script>
+</body>
+</html>
